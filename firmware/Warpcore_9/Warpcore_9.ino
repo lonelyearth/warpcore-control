@@ -31,6 +31,7 @@
 #define DATA_PIN 3
 #define CLOCK_PIN 9
 #define SerialSpeed 115200
+#define BoardLedPin 13		// the board's "L" LED: held off, so it does not glow on a floating pin
 
 // How many LEDs in your strip?
 #define NUM_LEDS 37		// Total number of LEDs
@@ -107,6 +108,8 @@ bool newData = false;
 CRGB LEDarray[NUM_LEDS];
 
 void setup() {
+	pinMode(BoardLedPin, OUTPUT);
+	digitalWrite(BoardLedPin, LOW);
 	delay(2000); // 2 second delay for recovery
 	Serial.begin(SerialSpeed);
 	FastLED.addLeds<WS2801, DATA_PIN, CLOCK_PIN, RGB>(LEDarray, NUM_LEDS);

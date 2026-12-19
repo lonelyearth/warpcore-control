@@ -63,3 +63,7 @@ struct FakeFastLED {
   void clear(bool) { for (int i = 0; i < n; i++) leds[i] = CRGB(); show(); }
 };
 extern FakeFastLED FastLED;
+#define OUTPUT 1
+#define LOW 0
+inline void pinMode(int, int) {}
+inline void digitalWrite(int, int) {}
