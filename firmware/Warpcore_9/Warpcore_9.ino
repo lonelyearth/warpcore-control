@@ -23,6 +23,13 @@
  */
 #include <FastLED.h>
 
+// FastLED 3.10.4 to 3.10.10 (at least) drive WS2801 strips on AVR boards through the
+// hardware SPI pins 11 and 13, whatever pins are given: the strip on pins 3 and 9 stays dark
+// and the board LED on pin 13 lights up. 3.10.3 and older use pins 3 and 9 as they should.
+#if defined(__AVR__) && FASTLED_VERSION >= 3010004
+#error "This FastLED version does not drive the strip on pins 3/9. In Library Manager, install FastLED 3.10.3."
+#endif
+
 #define FirmwareVersion "9.0"
 
 // For led chips like Neopixels, which have a data line, ground, and power, you just

@@ -41,7 +41,10 @@ frames as v8, and Rainbow and Fade differ only at the hue wrap-around fixed abov
 
 ## Uploading
 
-1. Open `firmware/Warpcore_9/Warpcore_9.ino` in the Arduino IDE, with the FastLED library installed.
+1. Open `firmware/Warpcore_9/Warpcore_9.ino` in the Arduino IDE, with the **FastLED library
+   version 3.10.3** installed (Library Manager, pick the version in the drop-down). FastLED
+   3.10.4 and later send WS2801 data to pins 11/13 on AVR boards instead of pins 3/9, so the
+   strip stays dark and the board LED on pin 13 lights; the sketch refuses to compile with them.
 2. The HM-10 shares the Arduino's serial pins (0 and 1) with USB. If the upload fails,
    disconnect the wire from the HM-10's TX to the Arduino's RX (pin 0) while uploading.
 3. Open the serial monitor at 115200 baud and send `?` to check.
