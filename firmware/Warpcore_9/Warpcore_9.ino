@@ -52,13 +52,14 @@
 #define BoardLedPin 13		// the board's "L" LED: held off, so it does not glow on a floating pin
 
 // How many LEDs in your strip?
-#define NUM_LEDS 37		// Total number of LEDs
+#define NUM_LEDS 72		// Total number of LEDs
 
-// How are the LEDs distributed?
-#define SegmentSize 5		// How many LEDs in each "Magnetic Constrictor" segment
-#define TopLEDcount 20		// LEDs above the "Reaction Chamber"
+// How are the LEDs distributed? (counted on this core with firmware/LedRuler: the strip
+// runs from the top down, ten LEDs per ring, four rings above the chamber, three below)
+#define SegmentSize 10		// How many LEDs in each "Magnetic Constrictor" segment
+#define TopLEDcount 40		// LEDs above the "Reaction Chamber"
 #define ReactionLEDcount 2	// LEDs inside the "Reaction Chamber"
-#define BottomLEDcount 15	// LEDs below the "Reaction Chamber"
+#define BottomLEDcount 30	// LEDs below the "Reaction Chamber"
 
 // Default Settings (used at every power-up)
 #define DefaultWarpFactor 2	// 1-9
