@@ -1,7 +1,8 @@
 # Warp core control
 
-Control for a 3D-printed warp core replica: an Arduino drives 37 WS2801 LEDs and takes
-commands over an HM-10 Bluetooth Low Energy module.
+Control for a 3D-printed warp core replica: an Arduino Pro Mini (5 V, 16 MHz) drives a strip
+of 37 WS2812B LEDs on pin 3 and takes commands at 9600 baud over an HM-10 Bluetooth Low
+Energy module.
 
 | Folder | What |
 |---|---|
@@ -10,7 +11,11 @@ commands over an HM-10 Bluetooth Low Energy module.
 | `firmware/test/` | runs the sketches on a PC to compare v8 and v9 frame by frame |
 | `docs/protocol.md` | the command protocol, for anything that talks to the core |
 
-## Firmware v9
+## Firmware v9.1
+
+v9.1 drives a WS2812B strip (three wires: 5V, GND, data on pin 3) at 9600 baud, which is
+what this core has. The v8 sketch was set up for a WS2801 strip (four wires) at 115200;
+`STRIP_WS2801` at the top of the sketch still selects that.
 
 Starts exactly like v8: lit, Standard pattern, warp 2, blue (160), saturation 255,
 brightness 160. The v8 command `<2,160,255,160,1>` still works.
@@ -41,13 +46,14 @@ frames as v8, and Rainbow and Fade differ only at the hue wrap-around fixed abov
 
 ## Uploading
 
-1. Open `firmware/Warpcore_9/Warpcore_9.ino` in the Arduino IDE, with the **FastLED library
-   version 3.10.3** installed (Library Manager, pick the version in the drop-down). FastLED
-   3.10.4 and later send WS2801 data to pins 11/13 on AVR boards instead of pins 3/9, so the
-   strip stays dark and the board LED on pin 13 lights; the sketch refuses to compile with them.
+1. Open `firmware/Warpcore_9/Warpcore_9.ino` in the Arduino IDE, with the FastLED library
+   installed. For a WS2801 strip, use **FastLED 3.10.3**: 3.10.4 and later send WS2801 data to
+   pins 11/13 on AVR boards instead of pins 3/9, and the sketch refuses to compile with them.
+   The WS2812B strip works with any recent version.
 2. The HM-10 shares the Arduino's serial pins (0 and 1) with USB. If the upload fails,
    disconnect the wire from the HM-10's TX to the Arduino's RX (pin 0) while uploading.
-3. Open the serial monitor at 115200 baud and send `?` to check.
+3. Open the serial monitor at 9600 baud and send `?` to check.
+4. The HM-10 must run at the same speed: send it `AT+BAUD0` (9600) and `AT+RESET`.
 
 ## PC test
 

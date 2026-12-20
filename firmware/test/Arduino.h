@@ -49,13 +49,14 @@ inline uint8_t scale8(uint8_t i, uint8_t s) { return ((uint16_t)i * (1 + (uint16
 inline void fadeToBlackBy(CRGB *l, int n, uint8_t by) { for (int i = 0; i < n; i++) { l[i].r = scale8(l[i].r, 255 - by); l[i].g = scale8(l[i].g, 255 - by); l[i].b = scale8(l[i].b, 255 - by); } }
 inline uint8_t beatsin8(int bpm, uint8_t lo, uint8_t hi) { return lo + ((fakeMillis * bpm / 600) % (hi - lo + 1)); }
 #define HUE_RED 0
-enum { WS2801, RGB };
+enum { WS2801, WS2812B, RGB, GRB };
 
 struct Frame { std::vector<CRGB> leds; uint8_t brightness; };
 struct FakeFastLED {
   CRGB *leds = nullptr; int n = 0; uint8_t brightness = 255;
   std::vector<Frame> frames;
   template <int CHIP, int D, int C, int ORDER> void addLeds(CRGB *l, int count) { leds = l; n = count; }
+  template <int CHIP, int D, int ORDER> void addLeds(CRGB *l, int count) { leds = l; n = count; }
   void setCorrection(CRGB) {}
   void setMaxPowerInVoltsAndMilliamps(int, int) {}
   void setBrightness(uint8_t b) { brightness = b; }

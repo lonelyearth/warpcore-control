@@ -1,5 +1,5 @@
 /*
- * Warpcore v9
+ * Warpcore v9.1
  *
  * Drives the LED strip of a 3D-printed warp core replica and takes commands over the
  * serial port, which an HM-10 BLE module bridges to Bluetooth Low Energy.
@@ -23,21 +23,32 @@
  */
 #include <FastLED.h>
 
+#define FirmwareVersion "9.1"
+
+// Which LED strip? Keep exactly one of these.
+#define STRIP_WS2812B		// three wires: 5V, GND, data (the strip in this core)
+//#define STRIP_WS2801		// four wires: 5V, GND, data, clock
+
+#define DATA_PIN 3
+#define CLOCK_PIN 9		// WS2801 only
+#define COLOR_ORDER GRB		// WS2812B strips are usually GRB; if blue shows as red or green, try RGB
+
+// Serial speed: must match the HM-10 (AT+BAUD0 = 9600). Keep 9600 with a WS2812B strip:
+// while the strip is written, interrupts are off for about 1 ms, and at higher speeds
+// characters arriving in that time are lost.
+#define SerialSpeed 9600
+
+#if defined(STRIP_WS2801) == defined(STRIP_WS2812B)
+#error "Define exactly one of STRIP_WS2812B and STRIP_WS2801"
+#endif
+
 // FastLED 3.10.4 to 3.10.10 (at least) drive WS2801 strips on AVR boards through the
 // hardware SPI pins 11 and 13, whatever pins are given: the strip on pins 3 and 9 stays dark
 // and the board LED on pin 13 lights up. 3.10.3 and older use pins 3 and 9 as they should.
-#if defined(__AVR__) && FASTLED_VERSION >= 3010004
-#error "This FastLED version does not drive the strip on pins 3/9. In Library Manager, install FastLED 3.10.3."
+#if defined(STRIP_WS2801) && defined(__AVR__) && FASTLED_VERSION >= 3010004
+#error "This FastLED version does not drive a WS2801 strip on pins 3/9. In Library Manager, install FastLED 3.10.3."
 #endif
 
-#define FirmwareVersion "9.0"
-
-// For led chips like Neopixels, which have a data line, ground, and power, you just
-// need to define DATA_PIN.  For led chipsets that are SPI based (four wires - data, clock,
-// ground, and power), like the LPD8806, define both DATA_PIN and CLOCK_PIN
-#define DATA_PIN 3
-#define CLOCK_PIN 9
-#define SerialSpeed 115200
 #define BoardLedPin 13		// the board's "L" LED: held off, so it does not glow on a floating pin
 
 // How many LEDs in your strip?
@@ -119,7 +130,11 @@ void setup() {
 	digitalWrite(BoardLedPin, LOW);
 	delay(2000); // 2 second delay for recovery
 	Serial.begin(SerialSpeed);
+#ifdef STRIP_WS2812B
+	FastLED.addLeds<WS2812B, DATA_PIN, COLOR_ORDER>(LEDarray, NUM_LEDS);
+#else
 	FastLED.addLeds<WS2801, DATA_PIN, CLOCK_PIN, RGB>(LEDarray, NUM_LEDS);
+#endif
 //	FastLED.setCorrection(Typical8mmPixel);	// (255, 224, 140)
 //	FastLED.setCorrection(TypicalSMD5050);	// (255, 176, 240)
 	FastLED.setCorrection(CRGB(255, 200, 245));

@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Tests the warp core firmware (v9) through a USB serial adapter. macOS and Linux,
+Tests the warp core firmware (v9.1) through a USB serial adapter. macOS and Linux,
 no extra packages needed.
 
     python3 tools/serial_test.py /dev/cu.usbserial-0001
@@ -26,15 +26,15 @@ DEFAULTS = "=1,2,160,255,160,1"
 
 
 class Port:
-    def __init__(self, path):
+    def __init__(self, path, baud):
         self.fd = os.open(path, os.O_RDWR | os.O_NOCTTY | os.O_NONBLOCK)
         cc = termios.tcgetattr(self.fd)[6]
         cc[termios.VMIN] = 0
         cc[termios.VTIME] = 0
-        # raw 8N1 at 115200
+        speed = getattr(termios, f"B{baud}")
+        # raw 8N1
         termios.tcsetattr(self.fd, termios.TCSANOW, [
-            0, 0, termios.CS8 | termios.CREAD | termios.CLOCAL, 0,
-            termios.B115200, termios.B115200, cc])
+            0, 0, termios.CS8 | termios.CREAD | termios.CLOCAL, 0, speed, speed, cc])
         self.buf = b""
         self.log = []
 
@@ -118,6 +118,7 @@ def steps():
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("port", help="serial port, e.g. /dev/cu.usbserial-0001")
+    ap.add_argument("--baud", type=int, default=9600, help="serial speed (default 9600, as firmware v9.1)")
     ap.add_argument("--pause", type=float, default=2.0, help="seconds between commands (to watch the core)")
     ap.add_argument("--soak", type=float, default=0, help="minutes of soak test after the command test")
     ap.add_argument("--interval", type=float, default=5.0, help="seconds between status checks in the soak test")
@@ -125,7 +126,7 @@ def main():
     a = ap.parse_args()
 
     try:
-        port = Port(a.port)
+        port = Port(a.port, a.baud)
     except OSError as e:
         sys.exit(f"Cannot open {a.port}: {e.strerror}. Is the serial monitor still open?")
 
@@ -136,7 +137,7 @@ def main():
         failures += 0 if ok else 1
         print(f"  {'PASS' if ok else 'FAIL'}  {text}" + (f"   ({detail})" if detail and (not ok or a.verbose) else ""))
 
-    print(f"Port {a.port}, 115200 baud")
+    print(f"Port {a.port}, {a.baud} baud")
     port.lines(0.5)  # drop anything left over
 
     print("\n1. Firmware")
@@ -144,7 +145,7 @@ def main():
     out = port.lines(3.0, until="=")
     version = next((l for l in out if "Warpcore v" in l), None)
     if not out:
-        print("  FAIL  no answer at all. Check: TX/RX crossed, GND connected, 115200 baud, board powered.")
+        print("  FAIL  no answer at all. Check: TX/RX crossed, GND connected, the baud rate, board powered.")
         sys.exit(1)
     report(version is not None and "v9" in version, "answers with the v9 help text", version or out[0])
     if version is None:

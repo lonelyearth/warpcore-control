@@ -1,4 +1,4 @@
-# Warp core control protocol (firmware v9)
+# Warp core control protocol (firmware v9.1)
 
 The Arduino reads text commands from its serial port. An HM-10 module on that port
 bridges it to Bluetooth Low Energy, so the same commands work from a USB serial monitor,
@@ -8,7 +8,7 @@ from Home Assistant and from a phone.
 
 | | |
 |---|---|
-| Serial | 115200 baud, 8N1 (the HM-10 must be set to the same speed: `AT+BAUD4`) |
+| Serial | 9600 baud, 8N1 (the HM-10 must be set to the same speed: `AT+BAUD0`, its factory setting) |
 | BLE service | `0000ffe0-0000-1000-8000-00805f9b34fb` |
 | BLE characteristic | `0000ffe1-0000-1000-8000-00805f9b34fb` (write without response, notify) |
 | Connections | **one at a time**: the HM-10 accepts a single central. Connect, send, disconnect. |
