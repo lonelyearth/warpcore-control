@@ -8,6 +8,7 @@ Energy module.
 |---|---|
 | `firmware/Warpcore_9/` | current Arduino sketch |
 | `firmware/Warpcore_8/` | the previous sketch, kept for reference |
+| `firmware/LedRuler/` | lights the strip in coloured groups of ten, to count the core's LED layout |
 | `firmware/test/` | runs the sketches on a PC to compare v8 and v9 frame by frame |
 | `docs/protocol.md` | the command protocol, for anything that talks to the core |
 
