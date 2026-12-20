@@ -1,0 +1,27 @@
+{
+  "config": {
+    "flow_title": "{name}",
+    "step": {
+      "user": {
+        "description": "Choose the warp core. It is listed when Home Assistant's Bluetooth sees its HM-10 module.",
+        "data": {
+          "address": "Device"
+        }
+      },
+      "bluetooth_confirm": {
+        "description": "Add the warp core {name}?"
+      }
+    },
+    "abort": {
+      "already_configured": "This warp core is already set up.",
+      "no_devices_found": "No warp core found. Check that it is switched on, within range of Home Assistant's Bluetooth, and that no phone is connected to it."
+    }
+  },
+  "entity": {
+    "number": {
+      "warp_factor": {
+        "name": "Warp factor"
+      }
+    }
+  }
+}

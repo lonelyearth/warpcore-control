@@ -1,0 +1,16 @@
+{
+  "domain": "warpcore",
+  "name": "Warp Core",
+  "bluetooth": [
+    { "local_name": "Warpcore*", "connectable": true }
+  ],
+  "codeowners": [],
+  "config_flow": true,
+  "dependencies": ["bluetooth_adapters"],
+  "documentation": "https://github.com/lonelyearth/warpcore-control",
+  "integration_type": "device",
+  "iot_class": "local_polling",
+  "issue_tracker": "https://github.com/lonelyearth/warpcore-control/issues",
+  "requirements": [],
+  "version": "0.1.0"
+}
