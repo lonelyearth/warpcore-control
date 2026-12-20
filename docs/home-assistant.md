@@ -47,9 +47,10 @@ It lets go of the connection 10 seconds after the last command. So:
 
 To update, copy the folder again and restart.
 
-The repository also has a `hacs.json`. If you install HACS later, you can add it there as a
-custom repository instead. As long as the repository is private, HACS needs a GitHub token
-that can read it.
+The repository also has a `hacs.json`, so HACS (from Home Assistant 2026.11 on: the built-in
+**Marketplace**, Settings → Marketplace) can install and update the integration as a custom
+repository. That only works while the repository is **public**: HACS and the Marketplace can't
+read private GitHub repositories at all. While it stays private, install it by copying, as above.
 
 ## Examples
 
