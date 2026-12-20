@@ -1,7 +1,7 @@
 # Warp core control
 
 Control for a 3D-printed warp core replica: an Arduino Pro Mini (5 V, 16 MHz) drives a strip
-of 72 WS2812B LEDs on pin 3 (40 above the reaction chamber, 2 in it, 30 below, ten per ring) and takes commands at 9600 baud over an HM-10 Bluetooth Low
+of 72 WS2812B LEDs on pin 3 (39 above the reaction chamber, 4 in it, 29 below, ten per ring) and takes commands at 9600 baud over an HM-10 Bluetooth Low
 Energy module.
 
 | Folder | What |

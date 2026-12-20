@@ -55,11 +55,12 @@
 #define NUM_LEDS 72		// Total number of LEDs
 
 // How are the LEDs distributed? (counted on this core with firmware/LedRuler: the strip
-// runs from the top down, ten LEDs per ring, four rings above the chamber, three below)
+// runs from the top down, ten LEDs per ring, four rings above the chamber, three below;
+// the chamber gets the LED on either side of its two, as its section is a full ring tall)
 #define SegmentSize 10		// How many LEDs in each "Magnetic Constrictor" segment
-#define TopLEDcount 40		// LEDs above the "Reaction Chamber"
-#define ReactionLEDcount 2	// LEDs inside the "Reaction Chamber"
-#define BottomLEDcount 30	// LEDs below the "Reaction Chamber"
+#define TopLEDcount 39		// LEDs above the "Reaction Chamber"
+#define ReactionLEDcount 4	// LEDs inside the "Reaction Chamber"
+#define BottomLEDcount 29	// LEDs below the "Reaction Chamber"
 
 // Default Settings (used at every power-up)
 #define DefaultWarpFactor 2	// 1-9
